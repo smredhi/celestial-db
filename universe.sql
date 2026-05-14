@@ -16,29 +16,6 @@ SET xmloption = content;
 SET client_min_messages = warning;
 SET row_security = off;
 
-DROP DATABASE universe;
---
--- Name: universe; Type: DATABASE; Schema: -; Owner: freecodecamp
---
-
-CREATE DATABASE universe WITH TEMPLATE = template0 ENCODING = 'UTF8' LC_COLLATE = 'C.UTF-8' LC_CTYPE = 'C.UTF-8';
-
-
-ALTER DATABASE universe OWNER TO freecodecamp;
-
-\connect universe
-
-SET statement_timeout = 0;
-SET lock_timeout = 0;
-SET idle_in_transaction_session_timeout = 0;
-SET client_encoding = 'UTF8';
-SET standard_conforming_strings = on;
-SELECT pg_catalog.set_config('search_path', '', false);
-SET check_function_bodies = false;
-SET xmloption = content;
-SET client_min_messages = warning;
-SET row_security = off;
-
 SET default_tablespace = '';
 
 SET default_table_access_method = heap;
@@ -275,83 +252,93 @@ ALTER TABLE ONLY public.star ALTER COLUMN star_id SET DEFAULT nextval('public.st
 -- Data for Name: asteroid; Type: TABLE DATA; Schema: public; Owner: freecodecamp
 --
 
-INSERT INTO public.asteroid VALUES (1, 'Ceres', 'Dwarf Planet', 939, 'Asteroid Belt', 'Giuseppe Piazzi', 1801);
-INSERT INTO public.asteroid VALUES (2, 'Vesta', 'Rocky', 525, 'Asteroid Belt', 'Heinrich Olbers', 1807);
-INSERT INTO public.asteroid VALUES (3, 'Pallas', 'Carbonaceous', 512, 'Asteroid Belt', 'Heinrich Olbers', 1802);
-INSERT INTO public.asteroid VALUES (4, 'Hygiea', 'Carbonaceous', 434, 'Asteroid Belt', 'Annibale de Gasparis', 1849);
-INSERT INTO public.asteroid VALUES (5, 'Eros', 'Stony', 17, 'Near Earth', 'Carl Witt', 1898);
-INSERT INTO public.asteroid VALUES (6, 'Bennu', 'Carbonaceous', 1, 'Near Earth', 'LINEAR Project', 1999);
-INSERT INTO public.asteroid VALUES (7, 'Apophis', 'Stony', 1, 'Near Earth', 'Roy Tucker', 2004);
-INSERT INTO public.asteroid VALUES (8, 'Psyche', 'Metallic', 226, 'Asteroid Belt', 'Annibale de Gasparis', 1852);
+COPY public.asteroid (asteroid_id, name, asteroid_type, diameter_km, orbit_region, discovered_by, discovery_year) FROM stdin;
+1	Ceres	Dwarf Planet	939	Asteroid Belt	Giuseppe Piazzi	1801
+2	Vesta	Rocky	525	Asteroid Belt	Heinrich Olbers	1807
+3	Pallas	Carbonaceous	512	Asteroid Belt	Heinrich Olbers	1802
+4	Hygiea	Carbonaceous	434	Asteroid Belt	Annibale de Gasparis	1849
+5	Eros	Stony	17	Near Earth	Carl Witt	1898
+6	Bennu	Carbonaceous	1	Near Earth	LINEAR Project	1999
+7	Apophis	Stony	1	Near Earth	Roy Tucker	2004
+8	Psyche	Metallic	226	Asteroid Belt	Annibale de Gasparis	1852
+\.
 
 
 --
 -- Data for Name: galaxy; Type: TABLE DATA; Schema: public; Owner: freecodecamp
 --
 
-INSERT INTO public.galaxy VALUES (1, 'Milky Way', 'Spiral', 'Hydrogen', 105700);
-INSERT INTO public.galaxy VALUES (2, 'Andromeda', 'Spiral', 'Hydrogen', 220000);
-INSERT INTO public.galaxy VALUES (3, 'Triangulum', 'Spiral', 'Hydrogen', 60000);
-INSERT INTO public.galaxy VALUES (4, 'Sombrero', 'Elliptical Spiral', 'Helium', 50000);
-INSERT INTO public.galaxy VALUES (5, 'Whirlpool', 'Spiral', 'Hydrogen', 76000);
-INSERT INTO public.galaxy VALUES (6, 'Black Eye Galaxy', 'Spiral', 'Helium', 54000);
+COPY public.galaxy (galaxy_id, name, galaxy_type, main_element, diameter_in_light_years) FROM stdin;
+1	Milky Way	Spiral	Hydrogen	105700
+2	Andromeda	Spiral	Hydrogen	220000
+3	Triangulum	Spiral	Hydrogen	60000
+4	Sombrero	Elliptical Spiral	Helium	50000
+5	Whirlpool	Spiral	Hydrogen	76000
+6	Black Eye Galaxy	Spiral	Helium	54000
+\.
 
 
 --
 -- Data for Name: moon; Type: TABLE DATA; Schema: public; Owner: freecodecamp
 --
 
-INSERT INTO public.moon VALUES (1, 'Moon', 1, 3474, 'Rocky');
-INSERT INTO public.moon VALUES (2, 'Phobos', 2, 22, 'Rocky');
-INSERT INTO public.moon VALUES (3, 'Deimos', 2, 12, 'Rocky');
-INSERT INTO public.moon VALUES (4, 'Europa', 5, 3121, 'Ice');
-INSERT INTO public.moon VALUES (5, 'Ganymede', 5, 5268, 'Ice-Rock');
-INSERT INTO public.moon VALUES (6, 'Callisto', 5, 4820, 'Cratered Ice');
-INSERT INTO public.moon VALUES (7, 'Io', 5, 3643, 'Volcanic');
-INSERT INTO public.moon VALUES (8, 'Titan', 6, 5150, 'Ice and Methane');
-INSERT INTO public.moon VALUES (9, 'Enceladus', 6, 504, 'Ice');
-INSERT INTO public.moon VALUES (10, 'Rhea', 6, 1528, 'Rocky-Ice');
-INSERT INTO public.moon VALUES (11, 'Iapetus', 6, 1469, 'Dark Ice');
-INSERT INTO public.moon VALUES (12, 'Mimas', 6, 396, 'Cratered Ice');
-INSERT INTO public.moon VALUES (13, 'Triton', 8, 2706, 'Frozen Nitrogen');
-INSERT INTO public.moon VALUES (14, 'Proteus', 8, 420, 'Rocky-Ice');
-INSERT INTO public.moon VALUES (15, 'Nereid', 8, 340, 'Icy');
-INSERT INTO public.moon VALUES (16, 'Miranda', 7, 471, 'Rocky-Ice');
-INSERT INTO public.moon VALUES (17, 'Ariel', 7, 1158, 'Ice');
-INSERT INTO public.moon VALUES (18, 'Umbriel', 7, 1169, 'Dark Rocky Ice');
-INSERT INTO public.moon VALUES (19, 'Titania', 7, 1578, 'Rocky-Ice');
-INSERT INTO public.moon VALUES (20, 'Oberon', 7, 1523, 'Cratered Ice');
+COPY public.moon (moon_id, name, planet_id, diameter_km, surface_type) FROM stdin;
+1	Moon	1	3474	Rocky
+2	Phobos	2	22	Rocky
+3	Deimos	2	12	Rocky
+4	Europa	5	3121	Ice
+5	Ganymede	5	5268	Ice-Rock
+6	Callisto	5	4820	Cratered Ice
+7	Io	5	3643	Volcanic
+8	Titan	6	5150	Ice and Methane
+9	Enceladus	6	504	Ice
+10	Rhea	6	1528	Rocky-Ice
+11	Iapetus	6	1469	Dark Ice
+12	Mimas	6	396	Cratered Ice
+13	Triton	8	2706	Frozen Nitrogen
+14	Proteus	8	420	Rocky-Ice
+15	Nereid	8	340	Icy
+16	Miranda	7	471	Rocky-Ice
+17	Ariel	7	1158	Ice
+18	Umbriel	7	1169	Dark Rocky Ice
+19	Titania	7	1578	Rocky-Ice
+20	Oberon	7	1523	Cratered Ice
+\.
 
 
 --
 -- Data for Name: planet; Type: TABLE DATA; Schema: public; Owner: freecodecamp
 --
 
-INSERT INTO public.planet VALUES (1, 'Earth', 'Terrestrial', true, 'Only known planet for supporting life', 59, 6371, 1);
-INSERT INTO public.planet VALUES (2, 'Mars', 'Terrestrial', false, 'Known as the Red Planet and has ice caps', -85, 3389, 1);
-INSERT INTO public.planet VALUES (3, 'Mercury', 'Terrestrial', false, 'Smallest planet and closest to the Sun', 333, 2439, 1);
-INSERT INTO public.planet VALUES (4, 'Venus', 'Terrestrial', false, 'Hottest planet and has dense carbon dioxide atmosphere', 867, 6051, 1);
-INSERT INTO public.planet VALUES (5, 'Jupiter', 'Gas Giant', false, 'Largest planet is known for its massive Giant Red Spot storm', -166, 69911, 1);
-INSERT INTO public.planet VALUES (6, 'Saturn', 'Gas Giant', false, 'Famous for its bright ring system', -220, 58232, 1);
-INSERT INTO public.planet VALUES (7, 'Uranus', 'Ice Giant', false, 'Rotates on its side and has a blue-green color', -320, 25362, 1);
-INSERT INTO public.planet VALUES (8, 'Neptune', 'Ice Giant', false, 'Extremely windy and farthest major Solar System planet', -330, 24622, 1);
-INSERT INTO public.planet VALUES (9, 'Proxima b', 'Exoplanet', NULL, 'Rocky exoplanet orbiting Proxima Centauri', -40, 7160, 1);
-INSERT INTO public.planet VALUES (10, 'Kepler-22b', 'Super Earth', NULL, 'Possible ocean world located in the habitable zone', 72, 12000, 1);
-INSERT INTO public.planet VALUES (11, 'HD 209458 b', 'Hot Jupiter', false, 'Gas giant with an evaporating atmosphere', 1800, 94300, 5);
-INSERT INTO public.planet VALUES (12, 'Gliese 581g', 'Super Earth', NULL, 'Candidate habitable exoplanet discovered in Libra', 10, 8900, 6);
+COPY public.planet (planet_id, name, planet_type, has_life, description, temp_in_farenheit, radius_km, star_id) FROM stdin;
+1	Earth	Terrestrial	t	Only known planet for supporting life	59	6371	1
+2	Mars	Terrestrial	f	Known as the Red Planet and has ice caps	-85	3389	1
+3	Mercury	Terrestrial	f	Smallest planet and closest to the Sun	333	2439	1
+4	Venus	Terrestrial	f	Hottest planet and has dense carbon dioxide atmosphere	867	6051	1
+5	Jupiter	Gas Giant	f	Largest planet is known for its massive Giant Red Spot storm	-166	69911	1
+6	Saturn	Gas Giant	f	Famous for its bright ring system	-220	58232	1
+7	Uranus	Ice Giant	f	Rotates on its side and has a blue-green color	-320	25362	1
+8	Neptune	Ice Giant	f	Extremely windy and farthest major Solar System planet	-330	24622	1
+9	Proxima b	Exoplanet	\N	Rocky exoplanet orbiting Proxima Centauri	-40	7160	1
+10	Kepler-22b	Super Earth	\N	Possible ocean world located in the habitable zone	72	12000	1
+11	HD 209458 b	Hot Jupiter	f	Gas giant with an evaporating atmosphere	1800	94300	5
+12	Gliese 581g	Super Earth	\N	Candidate habitable exoplanet discovered in Libra	10	8900	6
+\.
 
 
 --
 -- Data for Name: star; Type: TABLE DATA; Schema: public; Owner: freecodecamp
 --
 
-INSERT INTO public.star VALUES (1, 'Sun', 'G-Type', true, 4.6, NULL, 5778, 1);
-INSERT INTO public.star VALUES (2, 'Sirius', 'A-Type', true, 0.24, 'Canis Major', 9940, 1);
-INSERT INTO public.star VALUES (3, 'Proxima Centauri', 'Red Dwarf(M-Type)', false, 4.8, 'Centaurus', 3042, 1);
-INSERT INTO public.star VALUES (4, 'Betelgeuse', 'Red Supergiant', true, 8.0, 'Orion', 3500, 1);
-INSERT INTO public.star VALUES (5, 'Polaris', 'Yellow Supergiant', true, 7.0, 'Ursa Minor', 6015, 1);
-INSERT INTO public.star VALUES (6, 'Aldebaran', 'Red Giant', true, 6.4, 'Taurus', 3910, 1);
-INSERT INTO public.star VALUES (7, 'Rigel', 'Blue Supergiant', true, 8.0, 'Orion', 12100, 1);
+COPY public.star (star_id, name, star_type, visible, age_in_billion_years, constellation, temp_kelvin, galaxy_id) FROM stdin;
+1	Sun	G-Type	t	4.6	\N	5778	1
+2	Sirius	A-Type	t	0.24	Canis Major	9940	1
+3	Proxima Centauri	Red Dwarf(M-Type)	f	4.8	Centaurus	3042	1
+4	Betelgeuse	Red Supergiant	t	8.0	Orion	3500	1
+5	Polaris	Yellow Supergiant	t	7.0	Ursa Minor	6015	1
+6	Aldebaran	Red Giant	t	6.4	Taurus	3910	1
+7	Rigel	Blue Supergiant	t	8.0	Orion	12100	1
+\.
 
 
 --

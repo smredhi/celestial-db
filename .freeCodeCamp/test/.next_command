@@ -529,3 +529,11 @@ git push -u origin main
 __vsc_prompt_cmd_original
 __vsc_prompt_cmd_original
 git add .
+git commit -m "Initial commit - Celestial Bodies Database project"
+https://github.com/undefined.git
+git remote add origin https://github.com/undefined.git
+git remote remove origin
+git remote add origin https://github.com/smredhi/celestial-db.git
+git push -u origin main
+__vsc_prompt_cmd_original
+git add .
